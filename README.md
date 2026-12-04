@@ -165,11 +165,12 @@ Variant yang dipakai selalu `public`.
 
 ## License
 
-Aplikasi ini memerlukan license key.
+Aplikasi ini **wajib diaktivasi** sebelum bisa dipakai, meskipun kredensial
+Cloudflare sudah diisi.
 
-1. Buka **Settings → License**
-2. Masukkan license key
-3. Klik **Verifikasi**
+- Saat pertama dibuka, muncul layar aktivasi
+- Masukkan license key lalu klik **Verifikasi**
+- Tanpa license valid, galeri, upload, download, dan Settings tidak bisa diakses
 
 - Satu license untuk satu device
 - License key tidak disimpan; yang disimpan hanya token aktivasi lokal

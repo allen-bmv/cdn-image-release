@@ -5,6 +5,21 @@ Semua perubahan penting pada CDN Image Desktop dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-04
+
+### Added
+
+- Hard block license: aplikasi tidak bisa dipakai tanpa license valid, meskipun
+  kredensial Cloudflare sudah diisi.
+- Layar aktivasi khusus sebelum setup/gallery, dengan validasi token saat
+  startup.
+
+### Changed
+
+- Credentials Cloudflare tidak dimuat ke aplikasi sebelum license tervalidasi.
+- Windows release build memakai subsystem GUI (tanpa jendela console).
+- Deskripsi package `.deb` dipersingkat.
+
 ## [0.1.0] - 2026-12-04
 
 Rilis pertama CDN Image Desktop.
