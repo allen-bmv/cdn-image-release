@@ -18,6 +18,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 
 - Page size maksimum 30 gambar per request (dari 60).
 - Thumbnail grid diturunkan ke 320×240 (dari 480×360) untuk menghemat memori.
+- Thumbnail hanya diminta untuk baris yang terlihat (plus 1 baris overscan),
+  bukan seluruh halaman. Overscan render dikurangi dari 2 menjadi 1 baris.
 - Cache preview detail hanya menyimpan gambar yang sedang dibuka; hasil load
   yang sudah tidak relevan langsung dibuang.
 - Validasi license berjalan di background: startup tidak lagi menunggu server
