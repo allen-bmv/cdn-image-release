@@ -27,10 +27,17 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 - Validasi license berjalan di background: startup tidak lagi menunggu server
   lisensi. Jika token ternyata invalid, aplikasi langsung dikunci kembali.
 - Credentials Cloudflare tidak dimuat sebelum ada license (hard block tetap).
-- Windows release build memakai subsystem GUI (tanpa jendela console).
 - Windows installer memakai Inno Setup (per-user, tanpa admin, shortcut
   Start Menu/desktop, uninstaller). Portable `.exe` tetap tersedia sebagai
   asset auto-update.
+
+### Fixed
+
+- Icon aplikasi Linux tidak terdeteksi: window memakai
+  `application_id = "cloudflare-images"` dan desktop entry punya
+  `StartupWMClass=cloudflare-images`.
+- Installer lokal Linux (`scripts/install-linux.sh`) untuk binary portable.
+- Windows release build memakai subsystem GUI (tanpa jendela console).
 - Deskripsi package `.deb` dipersingkat.
 
 ## [0.1.0] - 2026-12-04
