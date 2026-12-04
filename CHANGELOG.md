@@ -16,7 +16,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 
 ### Changed
 
-- Thumbnail grid diturunkan ke 360×270 (dari 480×360) untuk menghemat memori.
+- Page size maksimum 30 gambar per request (dari 60).
+- Thumbnail grid diturunkan ke 320×240 (dari 480×360) untuk menghemat memori.
 - Cache preview detail hanya menyimpan gambar yang sedang dibuka; hasil load
   yang sudah tidak relevan langsung dibuang.
 - Credentials Cloudflare tidak dimuat ke aplikasi sebelum license tervalidasi.
@@ -62,6 +63,10 @@ Rilis pertama CDN Image Desktop.
 
 ### Fixed
 
+- Icon aplikasi Linux tidak terdeteksi: window sekarang memakai
+  `application_id = "cloudflare-images"` dan desktop entry punya
+  `StartupWMClass=cloudflare-images`.
+- Installer lokal Linux (`scripts/install-linux.sh`) untuk binary portable.
 - Thumbnail tidak lagi menimpa header saat scroll.
 - Scrollbar horizontal strip thumbnail tidak lagi menutupi gambar.
 - Posisi icon dan teks tombol di-center.
