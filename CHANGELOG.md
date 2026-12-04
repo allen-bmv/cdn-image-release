@@ -5,6 +5,24 @@ Semua perubahan penting pada CDN Image Desktop dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] - 2026-12-04
+
+### Added
+
+- Halaman Settings didesain ulang dengan navigasi tab: Akun Cloudflare,
+  CDN URL, Preferensi, License, dan Tentang aplikasi.
+- Tab Akun: tes koneksi terpisah, reset kredensial, toggle visibilitas token,
+  dan preview URL delivery default.
+- Tab CDN: preview URL gambar berdasarkan Account Hash / CDN kustom.
+- Tab Preferensi: tema, jumlah kolom, page size, prefix upload, dan folder
+  download.
+- Tab License dan Tentang aplikasi dengan status update serta link release.
+
+### Fixed
+
+- Link repository pada tab Tentang bisa diklik di Iced 0.13 (rich text
+  `on_link_click` tidak tersedia; diganti mouse area + `OpenUrl`).
+
 ## [0.1.1] - 2026-12-04
 
 ### Added
