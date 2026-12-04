@@ -16,6 +16,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 
 ### Changed
 
+- Thumbnail grid diturunkan ke 360×270 (dari 480×360) untuk menghemat memori.
+- Cache preview detail hanya menyimpan gambar yang sedang dibuka; hasil load
+  yang sudah tidak relevan langsung dibuang.
 - Credentials Cloudflare tidak dimuat ke aplikasi sebelum license tervalidasi.
 - Windows release build memakai subsystem GUI (tanpa jendela console).
 - Deskripsi package `.deb` dipersingkat.
