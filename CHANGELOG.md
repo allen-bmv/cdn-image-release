@@ -20,7 +20,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 - Thumbnail grid diturunkan ke 320×240 (dari 480×360) untuk menghemat memori.
 - Cache preview detail hanya menyimpan gambar yang sedang dibuka; hasil load
   yang sudah tidak relevan langsung dibuang.
-- Credentials Cloudflare tidak dimuat ke aplikasi sebelum license tervalidasi.
+- Validasi license berjalan di background: startup tidak lagi menunggu server
+  lisensi. Jika token ternyata invalid, aplikasi langsung dikunci kembali.
+- Credentials Cloudflare tidak dimuat sebelum ada license (hard block tetap).
 - Windows release build memakai subsystem GUI (tanpa jendela console).
 - Deskripsi package `.deb` dipersingkat.
 
