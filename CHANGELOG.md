@@ -28,6 +28,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
   lisensi. Jika token ternyata invalid, aplikasi langsung dikunci kembali.
 - Credentials Cloudflare tidak dimuat sebelum ada license (hard block tetap).
 - Windows release build memakai subsystem GUI (tanpa jendela console).
+- Windows installer memakai Inno Setup (per-user, tanpa admin, shortcut
+  Start Menu/desktop, uninstaller). Portable `.exe` tetap tersedia sebagai
+  asset auto-update.
 - Deskripsi package `.deb` dipersingkat.
 
 ## [0.1.0] - 2026-12-04

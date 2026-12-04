@@ -36,10 +36,12 @@ Ambil file dari halaman **[Latest release](https://github.com/allen-bmv/cdn-imag
 
 ### Windows
 
-1. Download file `.exe`.
-2. Jalankan langsung — tidak perlu instalasi.
-3. Kalau muncul peringatan SmartScreen karena aplikasi belum ditandatangani:
+1. Download `cdn-image-desktop_<versi>_x64_setup.exe`.
+2. Jalankan installer. Instalasi dilakukan per-user, tanpa admin.
+3. Installer membuat shortcut Start Menu; desktop shortcut opsional.
+4. Kalau muncul peringatan SmartScreen karena aplikasi belum ditandatangani:
    **More info → Run anyway**.
+5. Uninstall lewat **Settings → Apps → CDN Image Desktop**.
 
 ### Linux (Debian/Ubuntu)
 
