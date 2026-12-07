@@ -88,6 +88,15 @@ License key tidak disimpan. Yang disimpan hanya token aktivasi lokal.
 
 ---
 
+## Upgrade dari v0.1.x
+
+- Client v0.2.0 tidak lagi memakai Account ID, API Token, atau Account Hash.
+  Kredensial lama dihapus otomatis dari file config.
+- Token lisensi lama mungkin masih ter-scope ke aplikasi Airbnb. Buka
+  **Settings → License**, masukkan license key yang sama, lalu **Verifikasi**.
+  Ini membuat aktivasi untuk aplikasi Cloudflare Image.
+- Tidak perlu memasukkan kredensial Cloudflare lagi.
+
 ## Cara pakai
 
 ### Galeri
