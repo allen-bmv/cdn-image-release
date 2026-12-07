@@ -11,7 +11,8 @@ dan tanpa Chromium.
 - Ringan dan cepat (Rust + Iced, GPU rendering)
 - Grid virtualized: hanya gambar yang terlihat yang dirender
 - Upload drag & drop, banyak file sekaligus, atau dari URL
-- Pencarian metadata filename
+- Pencarian cepat lewat server, bukan exact match metadata
+- Cache thumbnail di disk supaya scroll balik tidak mengunduh ulang
 - Auto-update dari repository ini
 
 Riwayat versi: [CHANGELOG.md](CHANGELOG.md)
@@ -22,7 +23,8 @@ Riwayat versi: [CHANGELOG.md](CHANGELOG.md)
 
 | Platform                  | File                                                                                                 | Keterangan                              |
 | ------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Windows 10/11 x64         | `cdn-image-desktop_<versi>_x64.exe`                                                                  | Portable, tanpa installer               |
+| Windows 10/11 x64         | `cdn-image-desktop_<versi>_x64_setup.exe`                                                            | Installer Inno Setup, per-user          |
+| Windows portable          | `cdn-image-desktop_<versi>_x64.exe`                                                                  | Portable / asset auto-update            |
 | Linux x64 (Debian/Ubuntu) | `cdn-image-desktop_<versi>_amd64.deb`                                                                | Install ke `/usr/bin/cloudflare-images` |
 | Update manifest           | [`latest.json`](https://github.com/allen-bmv/cdn-image-release/releases/latest/download/latest.json) | Versi, URL asset, ukuran, SHA-256       |
 
@@ -72,38 +74,17 @@ WGPU_BACKEND=gl cloudflare-images
 
 ## Setup pertama kali
 
-Saat pertama dibuka, isi tiga data berikut:
+Aplikasi ini **tidak meminta Account ID, API Token, atau Account Hash**.
+Kredensial Cloudflare disimpan di server, bukan di komputer kamu.
 
-### 1. Account ID
+Yang kamu butuhkan hanya **license key**:
 
-Ada di dashboard Cloudflare, di halaman **Images**. Bentuknya 32 karakter
-heksadesimal. Salin langsung dari dashboard.
+1. Buka aplikasi.
+2. Masukkan license key yang kamu terima.
+3. Klik **Verifikasi**.
+4. Setelah berhasil, galeri langsung dimuat.
 
-### 2. API Token
-
-Buat token di **Cloudflare Dashboard → My Profile → API Tokens** dengan izin
-**Cloudflare Images: Read + Write** untuk account yang dipakai.
-
-### 3. Account Hash
-
-Ini adalah _delivery hash_ Cloudflare Images. Biasanya terlihat di URL gambar:
-
-```
-https://imagedelivery.net/<ACCOUNT_HASH>/<IMAGE_ID>/public
-```
-
-Salin bagian `<ACCOUNT_HASH>`.
-
-> Ketiga data wajib diisi. Kalau Account Hash kosong, thumbnail tidak bisa
-> dibentuk karena URL default memerlukan hash tersebut.
-
-Kredensial disimpan **lokal** di komputer:
-
-- Linux: `~/.config/cloudflare-images/config.json`
-- Windows: `%APPDATA%\cloudflare-images\config.json`
-
-File config dibuat dengan permission terbatas dan tidak dikirim ke mana pun
-selain API Cloudflare.
+License key tidak disimpan. Yang disimpan hanya token aktivasi lokal.
 
 ---
 
@@ -121,15 +102,13 @@ selain API Cloudflare.
 
 ### Pencarian
 
-Pencarian memakai metadata `filename` dan bersifat **exact match**:
+Pencarian dilakukan di server dan bersifat **substring** pada nama file dan
+metadata `filename`.
 
-- Harus sama persis dengan nilai `meta.filename`
-- Case-sensitive, termasuk spasi dan tanda baca
-- Gambar lama yang metadata-nya kosong **tidak akan ditemukan** lewat
-  pencarian metadata
-
-Upload yang dibuat dari aplikasi ini otomatis menulis metadata `filename`,
-jadi gambar baru bisa dicari.
+- Tidak perlu mengetik nama file secara persis
+- Tidak case-sensitive
+- Gambar dengan nama file yang sama hanya ditampilkan satu kartu; duplikat
+  tetap tersimpan di Cloudflare
 
 ### Upload
 
@@ -139,42 +118,39 @@ Buka halaman **Upload**:
 - Pilih gambar lewat tombol, drag & drop ke jendela, atau upload dari URL
 - Preview muncul sebelum diupload
 - File diproses berurutan; status per file ditampilkan
-- Setelah selesai, galeri otomatis dimuat ulang
+- Gambar baru langsung muncul di galeri
 
-### CDN URL kustom
+Format yang didukung: PNG, JPG, WEBP, GIF, AVIF, BMP, TIFF.
 
-Secara default aplikasi membentuk:
+### Cache thumbnail
 
-```
-https://imagedelivery.net/<account_hash>/<image_id>/public
-```
+Thumbnail 320×240 disimpan di disk supaya scroll balik dan buka ulang aplikasi
+tidak mengunduh gambar full-resolution lagi.
 
-Kalau kamu memakai domain/CDN gateway sendiri, isi **CDN URL** di Settings:
+- Batas cache: 256 MB
+- File lama dihapus otomatis
+- Hapus manual: **Settings → Preferensi → Cache thumbnail → Hapus cache**
 
-```
-https://<domain-cdn-kamu>/images
-```
+### Settings
 
-Maka URL menjadi:
-
-```
-https://<domain-cdn-kamu>/images/<image_id>/public
-```
-
-Variant yang dipakai selalu `public`.
+- **Backend** — status koneksi, holder license, tes koneksi
+- **Preferensi** — tema, jumlah kolom, gambar per halaman, prefix upload,
+  folder download, ukuran cache + hapus cache
+- **License** — aktivasi ulang / ganti license
+- **Tentang aplikasi** — versi, release, cek update
 
 ---
 
 ## License
 
-Aplikasi ini **wajib diaktivasi** sebelum bisa dipakai, meskipun kredensial
-Cloudflare sudah diisi.
+Aplikasi ini **wajib diaktivasi** sebelum bisa dipakai.
 
-- Saat pertama dibuka, muncul layar aktivasi
-- Masukkan license key lalu klik **Verifikasi**
-- Tanpa license valid, galeri, upload, download, dan Settings tidak bisa diakses
-
-- Satu license untuk satu device
+- Satu license dapat dipakai di beberapa aplikasi, tetapi hanya **satu device
+  per aplikasi**
+- Contoh: satu license boleh aktif di Airbnb Extractor dan Cloudflare Image
+  pada device yang berbeda
+- Satu aplikasi tidak bisa dipakai di dua device dengan license yang sama
+  tanpa reset
 - License key tidak disimpan; yang disimpan hanya token aktivasi lokal
 - Kalau perangkat diganti, hubungi admin untuk reset device
 - Status **Licensed to …** muncul kalau aktivasi berhasil
@@ -183,7 +159,7 @@ Cloudflare sudah diisi.
 
 ## Update aplikasi
 
-Buka **Settings → Application details → Cek update**.
+Buka **Settings → Tentang aplikasi → Cek update**.
 
 - Kalau ada versi baru, tombol berubah menjadi **Update ke vX**
 - Aplikasi mengunduh, memverifikasi SHA-256, lalu memasang update
@@ -223,26 +199,34 @@ Bandingkan hasilnya dengan nilai `sha256` pada platform yang sesuai di
 
 **Thumbnail tidak muncul / kosong**
 
-- Pastikan **Account Hash** sudah benar, atau isi **CDN URL** kustom
-- Cek koneksi ke `imagedelivery.net` / domain CDN
-- Pastikan API Token punya izin Images Read
+- Cek koneksi internet
+- Coba **Muat ulang**
+- Kalau baru saja menghapus cache, thumbnail akan dibuat ulang saat dibuka
 
 **Upload gagal**
 
-- Pastikan API Token punya izin Images Write
-- Cek ukuran/format file (PNG, JPG, WEBP, GIF, AVIF, BMP, TIFF)
+- Cek ukuran/format file
 - Lihat pesan error di tile file
+- Coba upload satu file dulu
 
 **Gambar tidak ketemu saat search**
 
-- Search memakai exact match `meta.filename`; ketik seluruh nilai persis
-- Gambar tanpa metadata `filename` tidak akan muncul lewat pencarian metadata
-- Coba kosongkan search untuk melihat semua gambar
+- Coba kata kunci yang lebih pendek
+- Kosongkan search untuk melihat semua gambar
+- Gambar tanpa nama file tetap bisa dicari lewat ID
 
 **License gagal**
 
-- Pastikan key benar dan belum dipakai di device lain
+- Pastikan key benar
+- Pastikan license belum dipakai di device lain untuk aplikasi ini
 - Hubungi admin untuk reset device
+
+**Aplikasi terasa berat / memory besar**
+
+- Tutup instance lain; aplikasi hanya boleh berjalan satu instance
+- Hapus cache thumbnail di **Settings → Preferensi**
+- Gambar beresolusi sangat besar memang membutuhkan memory saat pertama kali
+  di-decode; setelah itu thumbnail diambil dari cache
 
 **Linux tidak mau terbuka**
 
@@ -253,9 +237,8 @@ Bandingkan hasilnya dengan nilai `sha256` pada platform yang sesuai di
 
 ## Catatan
 
-- Aplikasi ini memakai Cloudflare Images API. Pemakaian API dan bandwidth
-  mengikuti kuota/biaya akun Cloudflare kamu.
-- Data gambar tetap berada di Cloudflare; aplikasi hanya mengelola lewat API.
+- Data gambar tetap berada di Cloudflare.
+- Aplikasi ini tidak menyimpan kredensial Cloudflare di komputer kamu.
 - Tidak ada telemetry.
 
 Untuk bantuan lisensi atau masalah lain, hubungi admin yang memberikan

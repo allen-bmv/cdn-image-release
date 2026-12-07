@@ -5,6 +5,43 @@ Semua perubahan penting pada CDN Image Desktop dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-04
+
+### Changed
+
+- Client sekarang memakai backend CDN Image untuk daftar, pencarian, hapus,
+  dan permintaan upload. Client tidak lagi memanggil Cloudflare Images
+  langsung dan tidak menyimpan Account ID, API Token, Account Hash, atau CDN
+  URL.
+- Aktivasi license mengirim `app: "cloudflare-image"`, sehingga satu license
+  bisa dipakai untuk Airbnb Extractor dan Cloudflare Image pada device yang
+  berbeda (satu device per aplikasi).
+- Upload memakai direct upload URL dari backend. File diunggah langsung ke
+  Cloudflare; backend tidak menerima byte gambar.
+- Pencarian memakai `q` dari backend (substring filename dan metadata).
+- Settings disederhanakan menjadi tab Backend, Preferensi, License, dan
+  Tentang aplikasi. Tab Backend menampilkan URL server, holder license, dan
+  tes koneksi.
+- `variants` tidak lagi disimpan; URL delivery memakai variant `public` yang
+  sudah hardcode.
+- Decode thumbnail dibatasi satu per satu dan dipisahkan dari limit request
+  API. Peak memory untuk 30 gambar 6000×4000 turun dari sekitar 1,8 GB menjadi
+  sekitar 300 MB.
+- Launcher Linux memakai `MALLOC_ARENA_MAX=2`, dan aplikasi menolak instance
+  kedua agar tidak ada dua proses yang masing-masing memakai ratusan MB.
+- Thumbnail hasil resize (320×240 PNG) di-cache di disk dengan batas 256 MB
+  dan pembersihan LRU saat startup. Scroll balik atau buka ulang aplikasi tidak
+  lagi mengunduh dan men-decode gambar full-resolution.
+- Settings → Preferensi menampilkan ukuran cache thumbnail dan tombol
+  **Hapus cache**.
+
+### Fixed
+
+- Sync backend untuk akun besar: halaman Cloudflare memakai `CDN_SYNC_PAGE_SIZE`
+  (default 1000) dan crawl tidak lagi langsung diulang setelah selesai.
+- Client menolak upload URL yang bukan http/https dan membatasi ukuran upload
+  dari URL maksimal 25 MB.
+
 ## [0.1.2] - 2026-12-04
 
 ### Added
