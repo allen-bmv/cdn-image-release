@@ -5,6 +5,14 @@ Semua perubahan penting pada CDN Image Desktop dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-07
+
+### Changed
+
+- Nama file upload sekarang memakai nama asli file. Timestamp otomatis tidak
+  lagi ditambahkan; prefix (jika diisi) hanya ditempel di depan:
+  `about.webp` → `about.webp`, atau `villa-about.webp` dengan prefix `villa`.
+
 ## [0.2.1] - 2026-12-07
 
 ### Fixed
