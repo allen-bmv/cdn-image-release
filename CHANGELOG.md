@@ -5,6 +5,18 @@ Semua perubahan penting pada CDN Image Desktop dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/) dan
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-07
+
+### Fixed
+
+- Upload gagal dengan `Bad request: Error parsing form fields` karena client
+  mengirim field `metadata` ke one-time upload URL Cloudflare. Upload URL hanya
+  menerima field `file`; metadata harus dikirim saat membuat direct upload URL.
+- Client sekarang mengirim `filename` ke backend saat meminta upload URL,
+  sehingga backend dapat mengisi `meta.filename` Cloudflare.
+- Filename tetap diambil dari nama file multipart, jadi nama gambar tidak
+  berubah.
+
 ## [0.2.0] - 2026-12-04
 
 ### Changed
